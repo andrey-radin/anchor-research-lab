@@ -1,0 +1,60 @@
+* { box-sizing:border-box }
+html { --hot:#ff704d; --line:#393939; --atlas-bg:#101010; --atlas-text:#f5f4ef; --atlas-muted:#d0ceca; --atlas-edge:#888; --atlas-active:#ff704d; --atlas-focus:#8ad8ff; --atlas-result:#87e4b8; --atlas-gap:8px; background:var(--atlas-bg); color:var(--atlas-text); font:18px/1.58 Arial,sans-serif; color-scheme:dark }
+body { margin:0 }
+:focus-visible { outline:3px solid #8ad8ff; outline-offset:4px }
+.skip { position:absolute; top:-8rem; left:5%; background:white; color:black; padding:10px; z-index:10 }
+.skip:focus { top:6px }
+.mast,.base { width:min(89%,1400px); margin:auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:20px 0; font:15px/1.45 Arial,sans-serif }
+.mast { min-height:84px; border-bottom:1px solid var(--line) }
+.base { border-top:1px solid var(--line); padding:32px 0; color:#ccc }
+.mast a,.base a { color:inherit; text-decoration:none; padding-block:6px }
+.mast .logo { font:bold 21px Arial,sans-serif; letter-spacing:-1px; display:flex; align-items:center; gap:9px }
+.logo svg { width:32px; margin:0 }
+.logo span { color:#bbb; font:15px Arial,sans-serif; letter-spacing:0 }
+.mast nav { display:flex; flex-wrap:wrap; gap:6px clamp(16px,2vw,36px); justify-content:start; align-items:center }
+.mast a[aria-current],.mast a:hover,.base a:hover { color:var(--hot) }
+.mast a[aria-current] { box-shadow:inset 0 -2px var(--hot) }
+.base a:last-child { margin-left:auto }
+.page { width:min(89%,1260px); margin:auto; padding:clamp(42px,6vw,94px) 0; overflow-wrap:anywhere }
+.page :where(h1,h2,h3) { font-weight:500; line-height:1.08; letter-spacing:-.045em; text-wrap:balance; margin:22px 0 }
+.page h1 { font-size:clamp(36px,6.6vw,94px); letter-spacing:-.055em }
+.page :where(h2) { font-size:clamp(30px,3.5vw,54px) }
+.page :where(h3) { font-size:clamp(24px,2.5vw,40px) }
+.page :where(p,li) { color:#d0ceca; max-width:66ch; text-wrap:pretty }
+.page :where(p) { margin:16px 0 }
+.page :where(a) { color:#f5f4ef; text-decoration-color:#888; text-underline-offset:.22em }
+.page a:hover { color:var(--hot) }
+.page :where(strong,code) { color:white }
+.page :where(code) { font-size:.9em }
+.page :where(.tag,small) { color:var(--hot); font:14px/1.45 Consolas,monospace; letter-spacing:.03em }
+.page .tag { text-transform:uppercase }
+.page .lead { font:clamp(21px,2.15vw,31px)/1.36 Arial,sans-serif; max-width:49ch; letter-spacing:-.02em; margin:24px 0 clamp(44px,6vw,88px) }
+.page-note { border-left:2px solid #888; padding-left:18px; font-size:16px; color:#bbb !important; max-width:78ch !important; margin-top:-48px !important; margin-bottom:40px !important }
+.spread { display:grid; grid-template-columns:32% minmax(0,1fr); gap:6%; align-items:start; border-top:1px solid var(--line); padding-top:36px }
+.spread>div:first-child { position:sticky; top:30px }
+.spread article { max-width:67ch; padding:36px 0; border-top:1px solid var(--line) }
+.spread article:first-child { padding-top:0; border:none }
+.page [id] { scroll-margin-top:26px }
+.page .index { display:flex; flex-direction:column; gap:10px; align-items:start; font-size:16px; margin:24px 0 }
+.index span { color:var(--hot) }
+.note { border-left:2px solid var(--hot); padding-left:20px }
+.guide a { display:grid; grid-template-columns:1fr auto; border-top:1px solid var(--line); padding:20px 0; font-size:clamp(21px,2vw,32px); letter-spacing:-.03em; text-decoration:none; color:#f5f4ef }
+.guide a::after { content:'↗'; grid-column:2; grid-row:1; color:var(--hot) }
+.guide span { grid-column:1; font:17px/1.5 Arial,sans-serif; color:#bbb; margin-top:6px; letter-spacing:0 }
+.guide a:hover { color:var(--hot) }
+@media(max-width:900px) {
+  .spread { grid-template-columns:minmax(0,1fr); gap:24px }
+  .spread>div:first-child { position:static }
+  .page .index { flex-flow:row wrap; gap:14px }
+  .mast nav { font-size:14px }
+  .page { font-size:17px }
+}
+@media(max-width:560px) {
+  .mast nav { display:grid; grid-template-columns:1.25fr 1.15fr 1fr; gap:3px 6px; width:100% }
+  .mast nav a { width:fit-content; font-size:clamp(12px,3.6vw,16px); padding:9px 0 }
+  .base { font-size:14px }
+  .base span { width:100% }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+}

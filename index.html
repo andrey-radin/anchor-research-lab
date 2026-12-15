@@ -2,7 +2,10 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANCHOR7 — Как проверить программу, которую написал ИИ</title>
+<title>ANCHOR — Как проверить программу, которую написал ИИ</title>
+<meta name="description" content="Проследите путь от требования до теста, проверьте бронирование последнего места и изучите результаты экспериментов ANCHOR Research Lab.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css">
 <style>
 *{box-sizing:border-box}html{background:#101010;color:#f5f4ef;font:18px/1.52 Arial,sans-serif;--hot:#ff603a;--line:#383838}body,h1,h2,h3,p,figure{margin:0}header,section,footer{width:min(89%,1400px);margin:auto;border-bottom:1px solid var(--line)}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:24px}header{min-height:84px}nav{font-size:15px}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--hot)}.brand{font-size:21px;font-weight:bold;letter-spacing:-1px;display:flex;align-items:center;gap:9px}.brand svg{width:32px}.brand small{color:#aaa;font-weight:400;font-size:15px;letter-spacing:0}section{padding:85px 0}#intro,.split{display:grid;grid-template-columns:46% 54%;align-items:center}#intro{min-height: min(780px,80vh);padding:52px 0}.tag,small,output{font:13px/1.45 Consolas,monospace;letter-spacing:.03em}.tag{color:var(--hot);text-transform:uppercase}h1,h2,h3{font-weight:500;letter-spacing:-.055em;line-height:1.02;text-wrap:balance}h1{font-size:clamp(46px,5.45vw,88px);margin:30px 0}h2{font-size:clamp(36px,4vw,66px);margin:20px 0 36px}h3{font-size:clamp(26px,2.5vw,44px);margin:22px 0}p{color:#bebdbb;max-width:60ch;margin:16px 0}#intro p{max-width:41ch}button,.cta{background:var(--hot);color:#100d0c;font:600 16px Arial;border:none;padding:17px 22px;cursor:pointer;display:inline-block}.cta{margin-top:16px}.cta:hover,button:hover{background:#ff8b6c;color:black}:focus-visible{outline:3px solid #82cdff;outline-offset:4px}figure{position:relative}#web{width:100%;display:block}figcaption{color:#aeaeae;text-align:center;font:13px Consolas,monospace}.node{position:absolute;transform:translate(-50%,-50%);color:white;font:14px Consolas,monospace;padding:10px;background:#121212e8;border:1px solid #888;border-radius:2px}.node[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#101010}.stage{position:relative}#info{min-height:5em;margin:15px auto 0;font-size:16px;text-align:center;max-width:47ch}.split{align-items:start}.split>div:first-child{padding-right:10%}article{border-top:1px solid var(--line);padding:24px 0}article:first-child{border:0;padding-top:0}label{padding:17px 0;border-bottom:1px solid var(--line);display:block;cursor:pointer}input{accent-color:var(--hot);width:20px;height:20px;vertical-align:middle;margin-right:10px}output{display:block;color:var(--hot);font-size:16px;margin:25px 0}output.ok{color:#87e4b8}summary{cursor:pointer;padding:22px 0;font-size:clamp(20px,2vw,30px);letter-spacing:-.035em}details{border-bottom:1px solid var(--line);padding-bottom:4px}details p{margin:0 0 24px}summary::marker{color:var(--hot)}.chart{margin:26px 0}.bar{background:#333;height:11px;margin-top:8px}.bar i{display:block;height:100%;background:#b0aca7;width:var(--value)}.bar i.highlight{background:var(--hot)}.row{font-size:16px;gap:8px}.row b{white-space:nowrap;font:16px Consolas,monospace}small{color:#b9b9b9}footer{padding:35px 0;font-size:15px}strong{color:#fff}#author p{font:clamp(22px,2vw,32px)/1.45 Georgia,serif;color:#dedbd3}#author{border-top:3px solid var(--hot)}.note{border-left:2px solid var(--hot);padding-left:20px}code{color:#fff}button.link{padding:10px 0;color:#ccc;background:none;text-decoration:underline}
 @media(max-width:900px){#intro,.split{grid-template-columns:1fr}.split>div:first-child{padding-right:0}header{flex-wrap:wrap;padding:20px 0;gap:16px}nav{gap:16px;flex-wrap:wrap;font-size:14px}#intro{padding-top:42px}figure{width:min(100%,580px);margin:20px auto 0}section{padding:50px 0}h1{font-size:clamp(41px,9vw,72px)}.split>div+div{margin-top:25px}.node{font-size:clamp(11px,2.85vw,15px);padding:10px 5px}#info{min-height:6em}.row{font-size:15px}footer{align-items:start}body{font-size:17px}}
@@ -10,139 +13,83 @@
 #intro .lead{font-size:clamp(23px,2.25vw,36px);line-height:1.16;letter-spacing:-.035em;color:#f5f4ef;max-width:24ch;text-wrap:balance}
 #info{min-height:6.1em}p{text-wrap:pretty}summary{line-height:1.25}
 @media(max-width:900px){#intro h1{font-size:14vw}#info{min-height:8em}}
-#method,#notes{grid-template-columns:38% 62%;scroll-margin-top:10px}
-.index{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:16px;margin:24px 0}
-.index a{border-bottom:1px solid #555}.index span,#method small,#notes small{color:var(--hot)}
-#method article,#notes article{max-width:65ch;scroll-margin-top:30px;padding-bottom:36px}
-#method p,#notes p{color:#d0ceca;line-height:1.65}
-#method h3,#notes h3{letter-spacing:-.035em;line-height:1.1}
-.record{padding:18px 20px;background:#191919;border-left:2px solid var(--hot);margin:26px 0}
-.record dt{font:14px Consolas,monospace;color:#ff8769}.record dd{margin:5px 0 20px}.record dd:last-child{margin:0}
 #sources a,.inline{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#888}
-#sources li{margin-bottom:12px}#sources ol{padding-left:1.3em}
-@media(min-width:901px){.contents{position:sticky;top:34px}}
-@media(max-width:900px){#method,#notes{grid-template-columns:minmax(0,1fr)}.index{flex-direction:row;flex-wrap:wrap;gap:14px}}
+#author p{font-size:clamp(20px,1.85vw,30px)}
+#intro .cta{line-height:1.3}
+@media(max-width:500px){.row{flex-wrap:wrap}.cta{padding:14px}.node{font-size:11px}}
+#intro #info{max-width:47ch;min-height:4.6em}
+#intro .node[aria-pressed=false]:hover{background:#fff;color:#101010}
+.node.passed{border-color:#ff986c;box-shadow:0 0 14px #ff603a38}
+.node[aria-pressed=true]{box-shadow:0 0 0 1px var(--hot),0 0 28px #ff603a66}
+@media(prefers-reduced-motion:no-preference){.node[aria-pressed=true]{animation:breathe 2.8s ease-in-out infinite}@keyframes breathe{50%{box-shadow:0 0 0 1px var(--hot),0 0 42px #ff603a99}}}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.signal{filter:drop-shadow(0 0 8px #ff603a)}
+#step{color:var(--hot)}
+@media(prefers-reduced-motion:no-preference){.node{transition:background .18s,color .18s}}
+@media(max-width:900px){
+ #intro>div{display:contents}
+ #intro figure{grid-row:4;margin:8px auto 0}
+ #intro #info{min-height:6em}
+ #intro .cta{justify-self:start}
+ #intro{padding:28px 0}
+ #intro h1{margin:16px 0 0}
+}
 </style>
-<header id="top"><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#ff603a" d="M0 32 15 4h7L7 32zm13 0L28 4h8L21 32zm14 0 5-9 4 9z"/></svg>ANCHOR7 <small>Research Lab</small></a><nav><a href="#method">От GRACE к ANCHOR7</a><a href="#demo">Демо</a><a href="#research">Исследования</a><a href="#notes">История версий</a><a href="#author">Автор</a></nav></header>
-<main>
-<section id="intro"><div><div class="tag">Лаборатория разработки с ИИ  /  v0.5.0</div>
-<h1>ANCHOR7</h1>
-<p class="lead">Фреймворк для проверки программ, которые пишет ИИ</p>
-<p>Вы описали задачу. ИИ написал код и сообщил, что всё работает. Как узнать, проверил ли он то, что важно вашим пользователям?</p>
-<p>ANCHOR7 помогает проследить путь от каждого требования до кода и результатов тестов. Если для важного условия нет подтверждения, вы увидите, что ещё нужно проверить.</p>
-<a class="cta" href="#example">Разобрать пример с билетами　↓</a>
-<p><a class="inline" href="#method">Читать статью об архитектуре</a></p></div>
+<a class="skip" href="#content">К содержанию</a>
+<header class="mast" id="top">
+<a class="logo" href="index.html"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#ff603a" d="M0 32 15 4h7L7 32zm13 0L28 4h8L21 32zm14 0 5-9 4 9z"/></svg>ANCHOR <span>Research Lab</span></a>
+<nav aria-label="Разделы сайта"><a href="methodology.html">Методология</a>
+<a href="architecture.html">Архитектура</a>
+<a href="lab.html">Лаборатория</a>
+<a href="journal.html">Журнал</a>
+<a href="library.html">Библиотека</a>
+<a href="author.html">Автор</a></nav>
+</header>
+<main id="content">
+<section id="intro"><div><div class="tag">ANCHOR · Research Lab · 0.6 в разработке</div>
+<h1>ANCHOR</h1>
+<p class="lead">Фреймворк, который связывает требование, код, тест и доказательство.</p>
+<p>Чтобы проверять работу ИИ не по его отчёту «всё прошло», а по прослеживаемому пути: что именно обещано, где это реализовано и чем подтверждено.</p>
+<a class="cta" href="architecture.html">Как устроен ANCHOR →</a>
+<p><a class="inline" href="#example">Разобрать пример с билетами ↓</a></p></div>
 <figure><div class="stage"><canvas id="web" width="1400" height="1120" aria-hidden="true"></canvas></div><figcaption>Бронирование билета　/　Выберите узел графа</figcaption><p id="info" aria-live="polite"></p></figure></section>
 <section class="split" id="example"><div><div class="tag">01 / От запроса к проверке</div><h2>Почему хорошего промпта мало?</h2><p>Представьте, что вы поручили ИИ разработать сервис продажи билетов. В промпте, то есть в задании для ИИ, вы подробно описали важное правило.</p><p class="note"><strong>«Если два человека одновременно выбирают последнее место, подтвердите бронь только одному. Второму предложите выбрать другое место».</strong></p></div>
 <div><article><h3>Что проверил ИИ?</h3><p>Допустим, ИИ написал тест. Программа бронирует место для Анны, ждёт подтверждения и только потом отправляет заявку Бориса. Борис получает отказ. Тест пройден.</p><p>Теперь представьте, что оба нажали «Купить» в одну секунду. Пока сервис сохраняет бронь Анны, он может показать Борису, что место ещё свободно. В тесте заявки шли по очереди, поэтому такой сбой остался бы незамеченным.</p></article>
-<article><h3>Где искать пропуск?</h3><p>В ANCHOR7 мы записываем условие «две заявки одновременно» и связываем его с конкретным тестом. При проверке можно открыть этот тест и увидеть, что вторая заявка ждёт ответа на первую.</p><p>Теперь понятно, что исправить. Нужно отправить вторую заявку, пока первая ещё обрабатывается, и проверить, сколько броней осталось в системе.</p></article></div></section>
-<section class="split" id="demo"><div><div class="tag">02 / Попробуйте сами</div><h2>Как подтвердить, что место досталось одному?</h2><p>Тест исправили и запустили. Перед вами три записи об одном и том же месте. Все проверки прошли.</p><p>Выберите запись, по которой видно, что один человек получил отказ, а бронь другого сохранилась.</p><p>Добавьте и самую свежую запись. По ней ANCHOR7 проверит, что вы учли последний результат по этому критерию.</p></div>
+<article><h3>Где искать пропуск?</h3><p>В ANCHOR мы записываем условие «две заявки одновременно» и связываем его с конкретным тестом. При проверке можно открыть этот тест и увидеть, что вторая заявка ждёт ответа на первую.</p><p>Теперь понятно, что исправить. Нужно отправить вторую заявку, пока первая ещё обрабатывается, и проверить, сколько броней осталось в системе.</p></article></div></section>
+<section class="split" id="demo"><div><div class="tag">02 / Попробуйте сами</div><h2>Как подтвердить, что место досталось одному?</h2><p>Тест исправили и запустили. Перед вами три записи об одном и том же месте. Все проверки прошли.</p><p>Выберите запись, по которой видно, что один человек получил отказ, а бронь другого сохранилась.</p><p>Добавьте и самую свежую запись. По ней ANCHOR проверит, что вы учли последний результат по этому критерию.</p></div>
 <div><small>Учебный журнал · записи от ранних к поздним</small>
 <form><label><input type="checkbox" value="1">№ 21　Первый клиент получил место</label><label><input type="checkbox" value="2">№ 22　Второй получил отказ, первая бронь цела</label><label><input type="checkbox" value="3">№ 23　После отмены место снова доступно</label>
 <p>Заявки поступили одновременно. Можно выбрать несколько записей.</p>
 <div class="row"><button>Проверить выбор</button><button type="reset" class="link">Сбросить</button></div><output aria-live="polite"></output></form></div></section>
-<section class="split" id="theory"><div><div class="tag">03 / Как устроен ANCHOR7</div><h2>Как сохранить смысл задачи</h2><p>Пока пример с билетами перед глазами, разобраться легко. Через месяц в проекте уже сотни тестов. Как найти среди них тот, который защищает нас от двойной продажи?</p><p>Для этого я записываю правила отдельно и связываю их с кодом и проверками. Так появляется граф, который вы видели в начале страницы.</p><a href="#intro">Вернуться к узлам графа ↑</a></div><div>
-<details open><summary>Что входит в смысловое ядро?</summary><p>Так я называю минимальный набор условий, без которых задача меняет смысл. В нашем примере это одно свободное место, две конкурирующие заявки и ровно одна действующая бронь после обработки обеих заявок.</p><p>Фразы «второй клиент получил бронь» и «второй клиент не получил бронь» почти совпадают. Одно слово меняет результат. Поэтому при ревью я сверяю условия и наблюдаемый эффект. ANCHOR7 не вычисляет процент смыслового сходства текстов.</p></details>
-<details><summary>Зачем нужен инвариант?</summary><p>Место можно забронировать, освободить и снова забронировать. Одно правило остаётся в силе при любом порядке действий. У места не может быть двух действующих броней. Такое правило называют <strong>инвариантом</strong>.</p><p>Если B — число действующих броней этого места, правило занимает одну строку <code>0 ≤ B ≤ 1</code>.</p><p>А что, если сервис отказывает всем? Броней ноль, инвариант соблюдён. Поэтому я отдельно записываю, что первый покупатель должен получить свободное место. В ANCHOR7 оба условия можно связать с проверками и заметить, если одно из них осталось без теста.</p></details>
+<section class="split" id="theory"><div><div class="tag">03 / Как устроен ANCHOR</div><h2>Как сохранить смысл задачи</h2><p>Пока пример с билетами перед глазами, разобраться легко. Через месяц в проекте уже сотни тестов. Как найти среди них тот, который защищает нас от двойной продажи?</p><p>Для этого я записываю правила отдельно и связываю их с кодом и проверками. Так появляется граф, который вы видели в начале страницы.</p><a href="#intro">Вернуться к узлам графа ↑</a></div><div>
+<details open><summary>Что входит в смысловое ядро?</summary><p>Так я называю минимальный набор условий, без которых задача меняет смысл. В нашем примере это одно свободное место, две конкурирующие заявки и ровно одна действующая бронь после обработки обеих заявок.</p><p>Фразы «второй клиент получил бронь» и «второй клиент не получил бронь» почти совпадают. Одно слово меняет результат. Поэтому при ревью я сверяю условия и наблюдаемый эффект. ANCHOR не вычисляет процент смыслового сходства текстов.</p></details>
+<details><summary>Зачем нужен инвариант?</summary><p>Место можно забронировать, освободить и снова забронировать. Одно правило остаётся в силе при любом порядке действий. У места не может быть двух действующих броней. Такое правило называют <strong>инвариантом</strong>.</p><p>Если B — число действующих броней этого места, правило занимает одну строку <code>0 ≤ B ≤ 1</code>.</p><p>А что, если сервис отказывает всем? Броней ноль, инвариант соблюдён. Поэтому я отдельно записываю, что первый покупатель должен получить свободное место. В ANCHOR оба условия можно связать с проверками и заметить, если одно из них осталось без теста.</p></details>
 <details><summary>Как читать граф связей?</summary><p>В записи <code>G = (V, E)</code> множество V содержит вершины, например критерий и запись теста. Множество E содержит связи между ними. У каждой связи есть направление и смысл. Тест проверяет критерий, а запись фиксирует результат теста.</p><p>Если от требования нельзя дойти до результата, стоит поискать пропуск. Если путь короткий, это говорит лишь о числе переходов. Даже прямая ссылка может вести к тесту, который проверяет другой случай.</p></details>
 <details><summary>Почему доказательства устаревают?</summary><p>После теста разработчик меняет обработку одновременных запросов. В старом отчёте всё ещё стоит отметка об успехе. Идентификатор кандидата связывает проверку с содержимым проекта. Идентификатор ревью учитывает и конкретные прогоны. Поэтому повторный запуск может потребовать обновления ссылок даже при прежнем коде.</p></details></div></section>
 <section class="split" id="method">
-<div class="contents"><div class="tag">04 / Инженерные заметки</div><h2>От GRACE к ANCHOR7</h2>
-<p>Андрей Радин · Архитектура</p>
-<nav class="index" aria-label="Содержание статьи">
-<a href="#origins">Откуда взялась идея</a><a href="#anchors">Зачем коду адреса</a><a href="#trace">Как устроена проверка</a><a href="#blindspot">Где граф бессилен</a><a href="#sources">Первоисточники</a></nav></div>
-<div>
-<article id="origins"><small>01 / Постановка задачи</small><h3>Что потеряется, если завтра переписать тест?</h3>
-<p>Представьте обычную задачу при обновлении сервиса. Команда заменила базу данных. Старый тест бронирования зависел от её устройства, поэтому разработчик написал новый. Запустил его, получил зелёную отметку и удалил старый файл.</p>
-<p>В старом тесте две заявки ждали у одной точки старта. В новом между ними появился вызов, который дожидался завершения первой заявки. Название теста осталось прежним. Количество успешных проверок тоже.</p>
-<p>Где теперь записано, что заявки должны обрабатываться <em>одновременно</em>? Если это условие существовало только в теле удалённого теста, вместе с файлом мы потеряли часть требований к продукту.</p>
-<p class="note">С этой проблемой сталкивается и команда, которая пишет весь код вручную. Когда над задачей по очереди работают несколько ИИ-агентов, каждый из них вдобавок может видеть только часть истории.</p>
-<p>Отправной точкой для меня стали публикации Владимира Иванова о GRACE. В них меня заинтересовали две связанные задачи. Как помочь модели найти нужный участок большого проекта? Как затем проверить, что сделанная там правка сохранила исходное требование?</p>
-<p>ANCHOR7 — моя самостоятельная реализация идей GRACE 7. Из этой методологии я взял реестры требований и критериев, разметку модулей с инвариантами, проверку связей и ревью по записям о работе программы. Дальше я стал проверять сам механизм приёмки на ошибках, которые он мог пропустить.</p></article>
-<article id="anchors"><small>02 / Семантическая разметка</small><h3>Как найти одно правило в большом проекте</h3>
-<p>Попробуйте поискать в коде фразу «продать место дважды». В интерфейсе это может быть «место занято», в базе данных — ограничение уникальности, а в тесте — проверка числа успешных ответов. Общих слов почти нет. Смысловая связь между этими фрагментами становится понятной, когда известно, какое правило они реализуют.</p>
-<p>В ANCHOR7 я даю правилу постоянный идентификатор. Он служит якорем. По нему можно найти все критерии, которые относятся к правилу, даже если разработчик переименовал функцию. В заголовке модуля рядом с кодом указано, за какую часть поведения он отвечает.</p>
-<p>Это особенно полезно, когда агент получает лишь несколько найденных фрагментов кода. Вместе с функцией он может прочитать её обязательства и по ссылкам запросить связанные критерии. Если выборка не содержит заголовка, начать поиск можно с карты папки.</p>
-<p>У разметки есть цена. После переноса функции старый заголовок может указывать на исчезнувшее имя. Поэтому ANCHOR7 сверяет объявленные имена с кодом. Саму карту папки он собирает из тех же заголовков.</p></article>
-<article id="trace"><small>03 / Устройство проверки</small><h3>Что остаётся после замены теста</h3>
-<p>Вернёмся к бронированию. Я оставляю условие одновременности в отдельном критерии. Ниже показана сокращённая учебная запись. Имена и числа вымышлены, а названия файлов соответствуют устройству ANCHOR7.</p>
-<dl class="record">
-<dt>SPEC-SEAT-001 · codes.xml</dt><dd>На один сеанс одно место можно закрепить только за одним покупателем.</dd>
-<dt>EXP-SEAT-001 · expectations.xml</dt><dd>Две заявки поступают до завершения первой. Ровно одна получает подтверждение. После отказа второй заявки первая бронь сохраняется.</dd>
-<dt>INV-SEAT-001 · заголовок модуля</dt><dd>Число действующих броней одного места на один сеанс никогда не превышает единицы. Модуль ссылается на критерий EXP-SEAT-001.</dd>
-<dt>Запись № 22 · evidence.jsonl</dt><dd>Для EXP-SEAT-001 тест зафиксировал два запроса, одно подтверждение, один отказ и одну действующую бронь.</dd>
-<dt>Решение рецензента · review.xml</dt><dd>Перед принятием решения нужно выяснить, пересекались ли запросы во времени. По одним лишь итоговым числам этого установить нельзя.</dd>
-</dl>
-<p>Новый тест должен предъявить результат по прежнему критерию. Если автор забыл связать тест с критерием, для которого нужна запись текущего запуска, приёмка остановится. А если он связал их, но запускал заявки последовательно?</p></article>
-<article id="blindspot"><small>04 / Границы метода</small><h3>В графе есть путь. Достаточно ли этого?</h3>
-<p>У последовательного и одновременного запусков могут совпасть все четыре числа из записи № 22. Система, которая видит только эти числа, не сможет различить два сценария. Это ограничение самого набора наблюдений.</p>
-<p>В учебном примере можно записать момент начала и окончания каждого запроса по одним часам. Пусть первый запрос обрабатывался с 10 до 40 миллисекунд, второй — с 25 до 60. Как долго оба находились в работе?</p>
-<div class="record"><small>Пересечение интервалов · учебная модель</small>
-<p>Первый запрос · 10–40 мс</p><div class="bar"><i style="margin-left:11.111%;--value:33.333%"></i></div>
-<p id="secondLabel"></p><div class="bar"><i id="second"></i></div>
-<p id="overlapLabel"></p><div class="bar"><i id="overlap" class="highlight"></i></div>
-<label for="start">Сдвиньте начало второго запроса</label>
-<input type="range" id="start" min="10" max="55" value="25" style="width:100%;margin:12px 0">
-<output id="calculation" for="start" aria-live="polite"></output></div>
-<p>В исходном примере пересечение длится 15 мс. При старте второго запроса на 40-й миллисекунде оно исчезает. В обоих случаях итоговый отчёт может показать один отказ и одну бронь.</p>
-<p>Даже при пересечении запросов очередь внутри сервиса могла пропустить их к базе строго по одному. Чтобы проверить именно конкуренцию за место, я бы в тесте остановил обе операции перед попыткой записи, дождался обеих и разрешил им продолжить. Затем сверил бы ответы с состоянием базы.</p>
-<p>Это решение для конкретного теста. ANCHOR7 помогает увидеть, какой критерий надо подтвердить, и предъявить результат рецензенту. Оценить достаточность наблюдений должен тот, кто понимает устройство программы. Рецензент может отклонить формально успешную проверку. Снять обнаруженную автоматикой ошибку одной отметкой «одобрено» он не может.</p>
-<p class="note">Так я понимаю слово «доказательство» в этом проекте. Оно относится к конкретному запуску в известных условиях. Один такой запуск не устанавливает корректность программы при всех возможных порядках выполнения.</p></article>
-<article id="sources"><small>05 / Первоисточники</small><h3>С чего началась работа</h3><p>Материалы о GRACE, на которые я опирался при постановке задачи. Описания выпусков ниже относятся к реализации ANCHOR7.</p>
-<ol><li><a href="https://vk.ru/@turboplanner-grace-freimvork-sozdaniya-koda-llm-v-bolshih-kontekstah-s-uc">GRACE и работа языковых моделей с большими контекстами</a></li>
-<li><a href="https://vk.ru/@turboplanner-semanticheskaya-razmetka-grace-kak-nativnyi-interfeis-dlya-m">Семантическая разметка GRACE и эксперимент с Qwen 3 Next</a></li>
-<li><a href="https://vk.ru/@turboplanner-optimizaciya-upravleniya-ii-agentami-na-sml-cherez-metodolog">Оптимизация управления ИИ-агентами на SML</a></li>
-<li><a href="https://vk.ru/@turboplanner-grace-7">GRACE 7 Original и доказательное тестирование</a></li></ol></article>
+<div><div class="tag">04 / Карта проекта</div><h2>От правила до строки кода</h2><p>Функцию переименовали. Тест переписали. Как узнать, что правило об одном месте по-прежнему действует?</p></div>
+<div class="guide">
+<a href="methodology.html">Методология<span>Какие доказательства нужны, когда два человека одновременно покупают билет</span></a>
+<a href="architecture.html">Архитектура ANCHOR<span>Как найти реализацию правила и увидеть, какие тесты пропустил поиск</span></a>
+<a href="library.html">Библиотека<span>Ключевые понятия метода: инвариант, доказательство, свежесть, контекст</span></a>
 </div></section>
 <section id="research"><div class="tag">05 / Исследования</div><h2>Сколько текста приходится читать ИИ?</h2>
-<div class="split"><div><h3>Цена одной подсказки</h3><p>В примере с билетами вы выбирали нужные записи. В эксперименте похожую задачу решал ИИ-агент — программа, которая может сама читать файлы, вносить правки и запускать проверки.</p><p>Я сравнил полный и краткий отчёты. Для каждого варианта попробовал добавить инструкцию по исправлению ссылок. Получилось четыре группы по четыре запуска. Во всех 16 случаях агент выбрал правильные записи.</p><p>С кратким отчётом без инструкции агент получил на <strong>10,3% меньше входных токенов</strong>, чем с полным без инструкции. Токены — это фрагменты текста, которые обрабатывает модель. В обеих парах дополнительная подсказка увеличила их число. Пока это наблюдение для двух вариантов одной задачи.</p></div><div><small>Входные токены · сумма за 4 запуска в группе</small><div id="bars"></div><small>Чем короче полоса, тем меньше текста обработала модель.</small></div></div>
+<p class="note">Сейчас проверяем Context + Impact: сокращает ли ограниченный рабочий контекст вместе с анализом влияния объём чтения без потери первой приёмки. Предварительные числа и ограничения — в <a class="inline" href="lab.html">лаборатории</a>.</p>
+<div class="split"><div><h3>Цена одной подсказки</h3><p>В примере с билетами вы выбирали нужные записи. В предварительном эксперименте похожую задачу решал ИИ-агент — программа, которая может сама читать файлы, вносить правки и запускать проверки.</p><p>Я сравнил полный и краткий отчёты на одной задаче, по четыре запуска в каждой из четырёх групп. Во всех 16 запусках агент выбрал правильные записи, но этого мало для вывода о пользе в целом.</p><p>Заметная разница — в расходе: с кратким отчётом без инструкции агент получил на <strong>10,3% меньше входных токенов</strong>, чем с полным без инструкции. Токены — это фрагменты текста, которые обрабатывает модель. В обеих парах дополнительная подсказка увеличила их число. Это наблюдение на одной задаче, а не доказательство экономии.</p></div><div><small>Входные токены · сумма за 4 запуска в группе</small><div id="bars"></div><small>Чем короче полоса, тем меньше текста обработала модель.</small></div></div>
 <details><summary>Проверить расчёт и сравнить время</summary><p>Снижение расхода составило (156 298 − 140 196) / 156 298 ≈ 10,3%. Время в тех же группах сократилось со 151,564 до 133,222 секунды, или на 12,1%. С инструкцией полная и краткая версии заняли 160,013 и 143,427 секунды соответственно.</p></details>
-<details><summary>Что изменилось в версии 0.5.0?</summary><p>В отдельном замере на двух изолированных копиях проектов я сравнил размер полного и компактного вывода при успешной приёмке. Все версии вернули одинаковый вердикт и идентификаторы.</p><p>Проект А　2 012 670 → 822 байта (−99,96%)<br>Проект Б　573 775 → 822 байта (−99,86%)</p><p>Измерялся размер вывода JSON в UTF-8. Из этих чисел нельзя вывести экономию токенов за всю сессию. Агент может запросить полный отчёт повторно.</p></details></section>
-<section class="split" id="notes"><div class="contents"><div class="tag">06 / Заметки автора</div><h2>Как менялся ANCHOR7</h2>
-<nav class="index" aria-label="Версии ANCHOR7">
-<a href="#v010"><span>0.1.0</span> Связи</a><a href="#v011"><span>0.1.1</span> Самопроверка</a><a href="#v020"><span>0.2.0</span> Доверие</a><a href="#v030"><span>0.3.0</span> Навигация</a><a href="#v040"><span>0.4.0</span> Приёмка</a><a href="#v050"><span>0.5.0</span> Диагностика</a></nav></div><div>
-<article id="v010"><small>0.1.0　/　11 декабря 2026</small><h3>Какой тест отвечает за это обещание?</h3>
-<p>В первой версии я разделил две вещи, которые часто живут в одном файле. Команда определяет, какое поведение нужно подтвердить. Разработчик выбирает способ проверки. Если завтра он заменит тест, критерий останется в реестре.</p>
-<p>Заголовок модуля связал критерий с кодом. При запуске программа оставляла в журнале запись о результате. Для каждого критерия проверка учитывала последнее событие, чтобы прежний успех не скрыл новый сбой. После этого рецензент мог отклонить результат, если тест проверял другой сценарий.</p></article>
-<article id="v011"><small>0.1.1　/　11 декабря 2026</small><h3>Ноль ошибок в нуле файлов</h3>
-<p>В первой версии достаточно было ошибиться в пути к исходникам. Проверка не находила ни одного файла и возвращала ноль ошибок. Для человека, который видел только итоговую строку, это выглядело как успешная проверка проекта.</p>
-<p>Так появилась команда <code>probe</code>. Она создаёт маленькие проекты с заранее известными свойствами и сравнивает ожидаемую реакцию ANCHOR7 с фактической. В версии 0.1.1 было 22 сценария. Они помогли обнаружить четыре случая ошибочного успеха, включая цикл в цепочке родительских требований.</p>
-<p>Теперь при наличии требований пустая выборка считается ошибкой. Если проект только создали и требований ещё нет, достаточно предупреждения.</p></article>
-<article id="v020"><small>0.2.0　/　11 декабря 2026</small><h3>Можно ли доверять строке в журнале?</h3>
-<p>Когда решение о приёмке зависит от последней записи, у старой успешной строки появляется неожиданная сила. Если скопировать её в конец журнала и поменять номер, она может выглядеть как свежий результат.</p>
-<p>В версии 0.2.0 я добавил возможность вычислять для записи код подлинности HMAC. В расчёт входят и данные события, и его порядковый номер. При проверке с тем же ключом изменение номера обнаружится. Отдельно можно задать допустимый возраст доказательства.</p>
-<p class="note">У этой защиты есть граница. Тот, у кого есть общий ключ, сам может создать корректную запись. Для независимого подтверждения нужен запуск под отдельным контролем.</p></article>
-<article id="v030"><small>0.3.0　/　12 декабря 2026</small><h3>Как карта проекта переживает переезд кода</h3>
-<p>После переноса функции приходится обновлять код, описание модуля и подсказки для следующего разработчика. Если их редактировать по отдельности, однажды карта приведёт к старому файлу.</p>
-<p>В версии 0.3.0 заголовок модуля получил формат XML. Из заголовков ANCHOR7 собирает таблицу в файле <code>AGENTS.md</code> каждой папки. При проверке он строит таблицу ещё раз и сравнивает содержимое. Ручные заметки за границами таблицы сохраняются.</p>
-<p>В журнал также попадают слой и предметная область модуля. Теперь можно сверить, совпадает ли описание источника события с тем, что объявлено в коде.</p></article>
-<article id="v040"><small>0.4.0　/　13 декабря 2026</small><h3>Что именно мы вчера одобрили?</h3>
-<p>Допустим, проверка прошла утром, а вечером разработчик исправил одну строку. Срок действия утренней записи ещё не истёк. Подпись корректна. Но новую строку никто не проверял.</p>
-<p>Я разделил два вопроса. <code>candidate_id</code> указывает, какое содержимое проекта проверяли. <code>review_id</code> связывает решение с конкретными запусками и доказательствами. Если прогнать тесты повторно на том же коде, первый идентификатор может сохраниться, а второй изменится. Так старое одобрение нельзя автоматически перенести на новый результат.</p>
-<p>Для независимой проверки отдельная задача GitHub Actions запускает команды и сохраняет результаты. Финальная приёмка сверяет их с версией кода и присланным отдельно решением рецензента.</p>
-<p>Та же проблема возникает при смене сессии ИИ. Функция <code>handoff</code> сохраняет заметку о работе и при возвращении показывает, изменились ли код, доказательства или ревью. Так можно понять, какие выводы придётся проверить заново.</p></article>
-<article id="v050"><small>0.5.0　/　14 декабря 2026</small><h3>Два мегабайта ради одной ссылки</h3>
-<p>В одном из проектов полный отчёт об успешной приёмке занимал 2 012 670 байт. В него входили изменения кода и материалы для ревью. Чтобы узнать, устарело ли решение, часто хватало сравнения двух идентификаторов.</p>
-<p>В режиме <code>accept --compact</code> ANCHOR7 выполняет те же проверки и сокращает вывод. На том же снимке получилось 822 байта. При ошибке в ссылках отчёт показывает, какие записи выбрал рецензент и какая запись была последней. В <a class="inline" href="#demo">примере с билетами</a> это объясняет, почему важны и № 22, и № 23.</p>
-<p>Команда <code>doctor</code> помогает до запуска заметить ошибку в пути к программе или выбор другого окружения Python. С помощью <code>diagnostics</code> можно посмотреть, какие ошибки повторялись в прошлых запусках.</p>
-<p class="note">Следующий вопрос для эксперимента — как часто агент после краткого отчёта запрашивает полный и сколько текста в итоге читает за всю задачу?</p></article></div></section>
-<section class="split" id="author"><div><div class="tag">07 / Автор</div><h2>Андрей Радин</h2></div><div><p>Я управляю веб-проектами, проектирую интерфейсы и пишу код. Когда часть работы я передаю ИИ, мне важно понимать, на каком основании я могу принять результат.</p><p>Я разрабатываю ANCHOR7 и проверяю его на собственных задачах, в том числе при создании самого фреймворка. Здесь я разбираю решения, которые меняют мой подход к работе, и вопросы, которые ещё предстоит проверить.</p></div></section></main>
-<footer><small>ANCHOR7 Research Lab</small><a href="#top">Наверх ↑</a></footer>
+<details><summary>Что изменилось в версии 0.5.0?</summary><p>В отдельном замере на двух изолированных копиях проектов я сравнил размер полного и компактного вывода при успешной приёмке. Все версии вернули одинаковый вердикт и идентификаторы.</p><p>Проект А　2 012 670 → 822 байта (−99,96%)<br>Проект Б　573 775 → 822 байта (−99,86%)</p><p>Измерялся размер вывода JSON в UTF-8. Из этих чисел нельзя вывести экономию токенов за всю сессию. Агент может запросить полный отчёт повторно.</p></details>
+
+<p><a class="inline" href="lab.html">Все эксперименты лаборатории →</a></p></section>
+<section class="split" id="notes"><div><div class="tag">06 / Инженерный журнал</div><h2>Как менялся ANCHOR</h2></div>
+<div class="guide">
+<a href="graphs.html">Три графа одной проверки<span>Как мы искали тесты в двух проектах</span></a>
+<a href="journal.html#v050">Два мегабайта ради одной ссылки<span>Почему в версии 0.5.0 появился краткий отчёт</span></a>
+<a href="journal.html">Вся история версий<span>От первых связей до диагностики ошибок</span></a>
+</div></section>
+<section class="split" id="author"><div><div class="tag">07 / Автор</div><h2>Андрей Радин</h2></div><div><p>Я управляю веб-проектами, проектирую интерфейсы и пишу код. Когда часть работы я передаю ИИ, мне важно понимать, на каком основании я могу принять результат.</p><p>Я разрабатываю ANCHOR и проверяю его на собственных задачах, в том числе при создании самого фреймворка. Здесь я разбираю решения, которые меняют мой подход к работе, и вопросы, которые ещё предстоит проверить.</p><a class="inline" href="author.html">Об авторе и лаборатории →</a></div></section></main>
+ <footer class="base"><span>ANCHOR Research Lab</span><a href="https://github.com/andrey-radin">Профиль автора на GitHub ↗</a><a href="#top">Наверх ↑</a></footer>
 <script>
 const $=s=>document.querySelector(s);
-function showOverlap(){
- const start=Number($('#start').value),end=start+35;
- const overlap=Math.max(0,Math.min(40,end)-Math.max(10,start));
- $('#secondLabel').textContent=`Второй запрос · ${start}–${end} мс`;
- $('#overlapLabel').textContent=overlap?`Общее время · ${start}–40 мс`:'Запросы идут по очереди';
- for(const [id,length] of [['#second',35],['#overlap',overlap]]){
-  $(id).style.marginLeft=`${start/90*100}%`;
-  $(id).style.setProperty('--value',`${length/90*100}%`);
- }
- $('#calculation').textContent=`Пересечение · max(0, 40 − ${start}) = ${overlap} мс`;
-}
-$('#start').oninput=showOverlap;
-showOverlap();
 const nodes=[
  ['Требование',20,22,'Что мы обещаем покупателю? Если он забронировал место, никто другой не получит билет на него.'],
  ['Критерий',55,11,'Как проверить обещание? Два человека одновременно выбирают одно место. Подтверждение должен получить ровно один.'],
@@ -152,29 +99,96 @@ const nodes=[
  ['Ревью',17,62,'Что нужно проверить человеку? Действительно ли обе заявки обрабатывались одновременно? Если они шли по очереди, тест пропустил главный риск.']
 ];
 const canvas=$('#web'),ctx=canvas.getContext('2d');
-function draw(active){
- ctx.clearRect(0,0,1400,1120);
+const layer=document.createElement('canvas');layer.width=1400;layer.height=1120;
+const lctx=layer.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let active=0,target=0,running=false;
+function paint(active){
+ lctx.clearRect(0,0,1400,1120);
  // Семейство вложенных кривых образует объёмную проекцию узла.
  for(let j=0;j<104;j++){
-  ctx.beginPath();const t=j/103;
+  lctx.beginPath();const t=j/103;
   for(let i=0;i<=360;i++){
    const a=i*Math.PI/180,r=326+115*Math.cos(3*a+t*2.6)+t*86;
    const x=700+r*Math.cos(a+.5+active*.08),y=540+r*.82*Math.sin(a+.5+active*.08)+80*Math.sin(3*a+t*3);
-   ctx.lineTo(x,y);
-   if((i+j*7)%79===0){ctx.fillStyle='#ff865b';ctx.fillRect(x,y,3,3)}
+   lctx.lineTo(x,y);
+   if((i+j*7)%79===0){lctx.fillStyle='#ff865b';lctx.fillRect(x,y,3,3)}
   }
-  ctx.closePath();ctx.strokeStyle=`rgba(255,${70+85*t},${30+55*t},${.16+.59*t*t})`;ctx.lineWidth=1.6;ctx.stroke();
+  lctx.closePath();lctx.strokeStyle=`rgba(255,${70+85*t},${30+55*t},${.16+.59*t*t})`;lctx.lineWidth=1.6;lctx.stroke();
  }
- nodes.forEach(([,x,y],i)=>{const next=nodes[(i+1)%nodes.length];ctx.beginPath();ctx.moveTo(x*14,y*11.2);ctx.lineTo(next[1]*14,next[2]*11.2);ctx.strokeStyle=i===active?'#fff':'#ffffff66';ctx.setLineDash(i===active?[]:[6,9]);ctx.lineWidth=2;ctx.stroke()});ctx.setLineDash([]);
+ nodes.forEach(([,x,y],i)=>{const next=nodes[(i+1)%nodes.length];const on=Math.abs(i-active)<.5;lctx.beginPath();lctx.moveTo(x*14,y*11.2);lctx.lineTo(next[1]*14,next[2]*11.2);lctx.strokeStyle=on?'#fff':'#ffffff66';lctx.setLineDash(on?[]:[6,9]);lctx.lineWidth=2;lctx.stroke()});lctx.setLineDash([]);
 }
+let orbit=0,time=0;
+const dust=Array.from({length:280},()=>({t:Math.random(),a:Math.random()*Math.PI*2,speed:(.0005+Math.random()*.0026)*(Math.random()<.5?-1:1),size:.6+Math.random()*2.4,alpha:.12+Math.random()*.5,phase:Math.random()*Math.PI*2,warm:Math.random()<.18}));
+const planets=Array.from({length:6},(_,i)=>({t:.08+i*.155,a:Math.random()*Math.PI*2,speed:(.0006+i*.00022)*(i%2?-1:1),size:1.9+i*.38,trail:[],warm:i%3===0}));
+let ripples=[];
+function render(value){paint(value);ctx.clearRect(0,0,1400,1120);ctx.drawImage(layer,0,0)}
+function warp(phase, amplitude, alpha){
+ ctx.globalAlpha=alpha;
+ for(let x=0;x<1400;x+=20){
+  const dx=x+10-700;
+  const offset=Math.sin(dx*.006+phase)*amplitude+Math.sin(dx*.013-phase*1.6)*amplitude*.45;
+  ctx.drawImage(layer,x,0,21,1120,x,offset,21,1120);
+ }
+ ctx.globalAlpha=1;
+}
+function frame(){
+ if(!running)return;
+ orbit+=.00045;time++;
+ if(active!==target){active+=(target-active)*.09;if(Math.abs(target-active)<.002)active=target;paint(active)}
+ ctx.clearRect(0,0,1400,1120);
+ warp(time*.02,12,1);
+ warp(-time*.013+2,22,.16);
+ const glow=ctx.createRadialGradient(700,560,0,700,560,210);
+ glow.addColorStop(0,'rgba(255,110,60,.12)');glow.addColorStop(1,'rgba(255,96,58,0)');
+ ctx.fillStyle=glow;ctx.fillRect(490,350,420,420);
+ for(const d of dust){
+  d.a+=d.speed;
+  const a=d.a+orbit,t=d.t,r=326+115*Math.cos(3*a+t*2.6)+t*86;
+  const x=700+r*Math.cos(a+.5+active*.08),y=540+r*.82*Math.sin(a+.5+active*.08)+80*Math.sin(3*a+t*3);
+  const depth=(Math.sin(a)+1)/2,twinkle=.55+.45*Math.sin(time*.03+d.phase);
+  ctx.globalAlpha=d.alpha*(.3+.7*depth)*twinkle;
+  ctx.fillStyle=d.warm?'#ffd6c2':'#ff865b';
+  const s=d.size*(.55+.75*depth);
+  ctx.beginPath();ctx.arc(x,y,s,0,7);ctx.fill();
+  if(d.warm&&depth>.75){ctx.globalAlpha*=.5;ctx.fillRect(x-s*3,y-.4,s*6,.8);ctx.fillRect(x-.4,y-s*3,.8,s*6)}
+ }
+ ctx.globalAlpha=1;
+ if(time%420===0)ripples.push({x:700+(Math.random()-.5)*500,y:560+(Math.random()-.5)*400,age:0});
+ ripples=ripples.filter(p=>p.age<130);
+ for(const p of ripples){
+  p.age++;
+  const k=p.age/130;
+  ctx.globalAlpha=(1-k)*.22;ctx.strokeStyle='#ff865b';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.arc(p.x,p.y,8+p.age*2.6,0,7);ctx.stroke();
+ }
+ ctx.globalAlpha=1;
+ for(const p of planets){
+  p.a+=p.speed;
+  const a=p.a+orbit*1.4,t=p.t,r=326+115*Math.cos(3*a+t*2.6)+t*86;
+  const x=700+r*Math.cos(a+.5+active*.08),y=540+r*.82*Math.sin(a+.5+active*.08)+80*Math.sin(3*a+t*3);
+  p.trail.push([x,y]);if(p.trail.length>18)p.trail.shift();
+  p.trail.forEach(([tx,ty],i)=>{const k=i/p.trail.length;ctx.globalAlpha=k*.4;ctx.fillStyle=p.warm?'#ffd0b8':'#ff865b';ctx.beginPath();ctx.arc(tx,ty,p.size*k*.7,0,7);ctx.fill()});
+  ctx.globalAlpha=1;ctx.shadowColor=p.warm?'#ffb08f':'#ff603a';ctx.shadowBlur=18;ctx.fillStyle=p.warm?'#ffe3d6':'#ffb08f';ctx.beginPath();ctx.arc(x,y,p.size,0,7);ctx.fill();ctx.shadowBlur=0;
+ }
+ const shim=ctx.createRadialGradient(700+Math.cos(orbit*4)*280,560+Math.sin(orbit*2.6)*230,30,700,560,640);
+ shim.addColorStop(0,'rgba(255,150,100,.05)');shim.addColorStop(1,'rgba(255,96,58,0)');
+ ctx.globalCompositeOperation='lighter';ctx.fillStyle=shim;ctx.fillRect(0,0,1400,1120);ctx.globalCompositeOperation='source-over';
+ requestAnimationFrame(frame);
+}
+function start(){if(reduced||running)return;running=true;requestAnimationFrame(frame)}
+function stop(){running=false}
+document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>entry.isIntersecting?start():stop(),{threshold:.05}).observe(canvas);else start();
+render(0);
 const buttons=nodes.map(([name,,,text],i)=>{
  const b=document.createElement('button');b.className='node';b.textContent=name;b.style.left=nodes[i][1]+'%';b.style.top=nodes[i][2]+'%';$('.stage').append(b);
- b.onclick=()=>{buttons.forEach(el=>el.setAttribute('aria-pressed',el===b));$('#info').textContent=text;draw(i)};return b;
+ b.onclick=()=>{buttons.forEach(el=>el.setAttribute('aria-pressed',el===b));$('#info').textContent=text;target=i;if(reduced)render(i)};return b;
 });buttons[0].click();
 const out=$('output');$('form').onsubmit=e=>{
  e.preventDefault();const refusal=$('[value="2"]').checked,fresh=$('[value="3"]').checked;
  out.classList.toggle('ok',refusal&&fresh);
- out.textContent=refusal&&fresh?'Оба условия выполнены. № 22 подтверждает отказ и сохранность брони. № 23 показывает, чем закончилась проверка. ANCHOR7 сверяет ссылки, а человек оценивает, что именно они доказывают.':refusal?'Отказ подтверждён. Какая запись показывает, чем закончилась проверка?':fresh?'Последняя запись есть. Где подтверждение, что второму клиенту отказали?':'Найдите запись об отказе и последнюю запись в журнале.';
+ out.textContent=refusal&&fresh?'Оба условия выполнены. № 22 подтверждает отказ и сохранность брони. № 23 показывает, чем закончилась проверка. ANCHOR сверяет ссылки, а человек оценивает, что именно они доказывают.':refusal?'Отказ подтверждён. Какая запись показывает, чем закончилась проверка?':fresh?'Последняя запись есть. Где подтверждение, что второму клиенту отказали?':'Найдите запись об отказе и последнюю запись в журнале.';
 };$('form').onreset=$('form').onchange=()=>out.textContent='';
 for(const [label,value] of [['Полный отчёт',156298],['Полный с инструкцией',183101],['Краткий отчёт',140196],['Краткий с инструкцией',158126]]){
  $('#bars').insertAdjacentHTML('beforeend',`<div class="chart"><div class="row">${label}<b>${value.toLocaleString('ru-RU')}</b></div><div class="bar"><i class="${value===140196?'highlight':''}" style="--value:${100*value/183101}%"></i></div></div>`);

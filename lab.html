@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаборатория — ANCHOR</title>
+<meta name="description" content="Результаты пилота ANCHOR и пять направлений исследований для анализа влияния, рабочего контекста и качества приёмки.">
+<link rel="stylesheet" href="site.css">
+<style>
+.lab-block{margin-top:clamp(48px,7vw,100px);overflow-wrap:anywhere}
+.lab-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6%;border-top:1px solid var(--line);padding:32px 0}
+.lab-grid h3{margin:12px 0}.lab-grid p:first-child{margin-top:0}
+.lab-block code,.lab-block strong{color:#f5f4ef}
+.lab-table{width:100%;border-collapse:collapse;font:16px/1.45 Consolas,monospace;margin:28px 0}
+.lab-table :is(th,td){text-align:right;padding:14px 8px;border-bottom:1px solid var(--line);font-weight:400}
+.lab-table th:first-child{text-align:left}.lab-table thead{color:#bbb;font:15px/1.3 Arial,sans-serif}
+.lab-table .chosen{background:#251b17;color:#ff9379;box-shadow:inset 3px 0 var(--hot)}
+#lab-picker{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#lab-picker[hidden]{display:none}#lab-picker select{max-width:100%;background:#181818;color:inherit;font:inherit;border:1px solid #888;padding:10px;cursor:pointer}
+#lab-picker select:focus-visible{outline:3px solid #82cdff;outline-offset:3px}
+.lab-readout{display:grid;grid-template-columns:1fr 1fr;gap:12px 5%;margin:20px 0 36px}
+.lab-readout p{margin:0}.lab-readout p:last-child{grid-column:1/-1;max-width:78ch}
+.lab-track{display:block;height:10px;background:#484848;margin:10px 0;background-image:repeating-linear-gradient(to right,transparent 0 calc(20% - 3px),#101010 calc(20% - 3px) 20%),linear-gradient(to right,var(--hot) var(--hits),transparent var(--hits))}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr;gap:8px;padding:24px 0}.lab-table{font-size:14px}.lab-table thead{font-size:13px}.lab-table :is(th,td){padding:12px 4px}.lab-table th:first-child{width:29%;padding-left:7px}.lab-table thead th{hyphens:auto}.lab-readout{font-size:15px}}
+@media(max-width:480px){.lab-table{font-size:13px}.lab-table thead{font-size:12px}.lab-table th:first-child{width:25%}.lab-table :is(th,td){padding-inline:2px}.lab-readout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">К содержанию</a>
+<header class="mast" id="top">
+<a class="logo" href="index.html"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#ff603a" d="M0 32 15 4h7L7 32zm13 0L28 4h8L21 32zm14 0 5-9 4 9z"/></svg>ANCHOR <span>Research Lab</span></a>
+<nav aria-label="Разделы сайта"><a href="methodology.html">Методология</a>
+<a href="architecture.html">Архитектура</a>
+<a href="lab.html" aria-current="page">Лаборатория</a>
+<a href="journal.html">Журнал</a>
+<a href="library.html">Библиотека</a>
+<a href="author.html">Автор</a></nav>
+</header>
+<main id="content" class="page">
+<div class="tag">03 / Исследования ANCHOR</div>
+<h1>Лаборатория</h1>
+<p class="lead">Как найти нужный тест, сколько контекста дать агенту и когда можно доверять приёмке? Пять направлений проверки к версии 0.6.</p>
+<p class="page-note">Статус: ANCHOR 0.6 в разработке. Сейчас основной вопрос — Context + Impact: сокращает ли ограниченный <a href="library.html#context">рабочий контекст</a> вместе с <a href="library.html#impact">анализом влияния</a> объём чтения без потери первой приёмки. Остальные направления проверяются после него.</p>
+
+<section class="lab-block" id="pilot">
+<div class="tag">Пилот Impact / 15 декабря 2026</div>
+<h2>Как найти тест по критерию?</h2>
+<p>В PM Toolkit поиск по идентификатору критерия нашёл нужный файл во всех пяти случаях. В ANCHOR он пропустил все пять. Когда прототип учёл, какие функции вызывают друг друга, он нашёл и эти файлы.</p>
+<p>Для каждого запроса заранее выбрали один файл с конкретным тестом. Если файл попал в выдачу, засчитали одно попадание. Четыре запроса PM Toolkit ведут в один <code>test_workspace.py</code>. Поэтому на десять запросов приходится семь разных файлов.</p>
+<table class="lab-table" aria-label="Попадания по запросам в двух проектах, уникальные контрольные файлы и все подсказки">
+<thead><tr><th scope="col">Метод</th><th scope="col">ANCHOR</th><th scope="col">PM Toolkit</th><th scope="col">Разных файлов</th><th scope="col">Всего подсказок</th></tr></thead>
+<tbody>
+<tr><th scope="row">Только адрес критерия</th><td>0/5</td><td>5/5</td><td>2/7</td><td>5</td></tr>
+<tr><th scope="row">Коды всего модуля</th><td>0/5</td><td>5/5</td><td>2/7</td><td>5</td></tr>
+<tr><th scope="row">Коды из контракта</th><td>0/5</td><td>5/5</td><td>2/7</td><td>5</td></tr>
+<tr><th scope="row">С учётом вызовов</th><td>5/5</td><td>5/5</td><td>7/7</td><td>11</td></tr>
+<tr><th scope="row">Адрес и имена из контракта</th><td>5/5</td><td>5/5</td><td>7/7</td><td>12</td></tr>
+</tbody>
+</table>
+<p>На десяти задачах корпуса обход связей нашёл <strong>22 из 53 обязательных файлов</strong> (41,5%): 11 из 38 на самом ANCHOR и 11 из 15 на PM Toolkit. Контекстный пакет упаковал 10 из 12 обязательных тестов. При бюджете 8 KiB он не был ограничением, а при 2 KiB двум задачам не хватило места для обязательной части.</p>
+<p>Это предварительный замер, а не доказательство: по одной попытке на задачу, пять задач PM Toolkit делят одну пару ревизий, проверка шла на дереве с готовым решением.</p>
+<div id="lab-picker" hidden>
+<label for="lab-method">Разобрать метод</label>
+<select id="lab-method"></select>
+</div>
+<div id="lab-result" aria-live="polite" aria-atomic="true"></div>
+<p><strong>Что значат дополнительные подсказки?</strong> Для одной из задач оба последних метода предложили ещё один файл рядом с контрольным. Полного списка подходящих файлов у нас нет. Оценить долю ложных совпадений пока нельзя.</p>
+<p>Мы читали снимки двух проектов без запуска их кода. В PM Toolkit тесты появились вместе с реализацией. Такой опыт показывает, как найти уже написанные тесты. Время разработки, расход токенов и успех первой приёмки ещё предстоит измерить.</p>
+</section>
+
+<section class="lab-block" id="directions">
+<div class="tag">Программа исследований</div>
+<h2>Пять направлений</h2>
+<div class="lab-grid" id="impact">
+<div><div class="tag">01 / Предварительные результаты</div><h3>Анализ влияния</h3></div>
+<div><p>Где менять правило, по которому ANCHOR замечает устаревшую заметку о задаче? В свежем графе путь от требования через спецификацию ведёт к инварианту. Чтобы найти владельца, нужно пройти связь «модуль содержит инвариант» в обратную сторону. Обход только по стрелкам вперёд пропустит сам модуль.</p>
+<p>В графе нет вершин для тестов. Поиск по критерию проверки привёл к нужному файлу тестов, все шесть его тестов прошли. Этот учебный пример исключим из независимой оценки пропусков и лишних связей.</p>
+<a href="graphs.html">Как устроены графы ANCHOR</a></div>
+</div>
+<div class="lab-grid" id="context">
+<div><div class="tag">02 / Прототип</div><h3>Рабочий контекст</h3></div>
+<div><p>Прототип ограничивает размер текста в байтах UTF-8. В пакет обязательно входят требования, критерии и ссылки на инварианты с модулями. Сначала он добавляет файлы тестов с прямым совпадением ID, затем остальные по имени. Если файл не помещается, пробует следующий и учитывает пропуск.</p>
+<p>Если не помещается обязательная часть, прототип останавливается и сообщает минимальный размер пакета. Для оценки экономии нужны <a href="#trial">замеры токенов на задачах</a>.</p></div>
+</div>
+<div class="lab-grid" id="evidence">
+<div><div class="tag">03 / Опыт запланирован</div><h3>Достаточность доказательств</h3></div>
+<div><p>Две заявки на одно место дают одну бронь и один отказ. Такие счётчики можно получить и при последовательной обработке. Проверим, заметит ли рецензент подмену одновременных заявок последовательными. Отдельно проверим, конкурировали ли заявки за доступ к одному ресурсу.</p>
+<a href="index.html#demo">Разобрать пример с бронированием</a></div>
+</div>
+<div class="lab-grid" id="adoption">
+<div><div class="tag">04 / Предварительный результат</div><h3>Качество внедрения</h3></div>
+<div><p>Первый слепой набор из восьми вариантов дал ноль ошибочных приёмок и ноль ошибочных отклонений: рецензент принял исправный вариант и отклонил все дефектные, включая три случая с устаревшими доказательствами. Это один рецензент и малая выборка, поэтому результат проверяет методику, а не доказывает её надёжность.</p>
+<p>Дальше смешаем больше исправных и заведомо дефектных вариантов, скроем метки и сопоставим ошибки с возрастом доказательств и покрытием всех требований, включая те, у которых ещё нет критериев.</p>
+<a href="methodology.html">Как устроена приёмка</a></div>
+</div>
+<div class="lab-grid" id="semantic">
+<div><div class="tag">05 / Опыт запланирован</div><h3>Семантическая навигация</h3></div>
+<div><p>Для одних и тех же запросов сравним три способа поиска при равном бюджете. Сначала используем только граф, затем дополним его текстовым поиском, а в третьем варианте — векторным. Посчитаем, сколько пропущенных зависимостей вернул каждый способ, сколько ложных совпадений добавил и во что обошёлся индекс.</p>
+<a href="architecture.html">Архитектура ANCHOR</a></div>
+</div>
+</section>
+
+<section class="lab-block" id="trial">
+<div class="tag">Следующий этап / Протокол</div>
+<h2>Как измерим экономию токенов</h2>
+<p>Для десяти исторических задач из двух проектов восстановим код до исправления. Заранее разметим обязательные зависимости, скроем готовые решения и подготовим независимую проверку поведения.</p>
+<p>На базовых ревизиях целевого требования ещё не существует, поэтому до прогона оно вводится в копию проекта одинаково для всех трёх условий. Скрытые тесты и готовое решение применяются только после первой попытки агента.</p>
+<p>Для каждой задачи в случайном порядке сравним обычную навигацию, ANCHOR 0.5.0 и прототип Impact с ограничением контекста. В трёх отдельных копиях при одинаковой модели и лимитах запишем входные токены, время, прочитанные файлы, пропуски, результат первой приёмки и число исправлений. Пробный прогон на одной задаче проверяет сам способ замера.</p>
+<p><strong>Ориентир для продолжения — 15%.</strong> Для каждой задачи с ненулевым расходом в 0.5.0 вычислим долю сэкономленных входных токенов относительно этой версии. Медиана должна достичь 15%, а все задачи, принятые с первой попытки в 0.5.0, должны пройти с первой попытки и у прототипа. Разберём каждый новый пропуск. Чтобы отделить вклад анализа влияния, понадобится ещё один прогон без ограничения контекста.</p>
+</section>
+</main>
+<footer class="base"><span>ANCHOR Research Lab</span><a href="https://github.com/andrey-radin">Профиль автора на GitHub ↗</a><a href="#top">Наверх ↑</a></footer>
+<script>
+(() => {
+  const rows = [...document.querySelectorAll('#pilot tbody tr')];
+  const method = document.getElementById('lab-method');
+  const result = document.getElementById('lab-result');
+  const explanations = [
+    'Ищем точный адрес критерия в тестах. Пять попаданий в PM Toolkit приходятся всего на два файла. В ANCHOR все пять контрольных файлов пропущены.',
+    'Добавляем к поиску коды ошибок из всего модуля. На этих снимках ни один из пяти пропусков ANCHOR не удалось устранить.',
+    'Берём коды ошибок только из функций, перечисленных в контракте модуля. Сужение области поиска сохранило результат предыдущего метода. Имена самих функций здесь не ищем.',
+    'Учитываем имена функций, которые напрямую вызывают указанные в контракте функции в том же файле. По сравнению с поиском по адресу получили ещё пять попаданий за шесть дополнительных подсказок. Методы и вызовы через псевдонимы прототип не отслеживает.',
+    'После первого прогона отдельно проверили поиск по адресу и самим именам функций из контракта. Попаданий столько же, сколько с учётом вызовов. Для одной из задач добавился ещё один кандидат.'
+  ];
+  rows.forEach(row => method.add(new Option(row.cells[0].textContent)));
+  function render() {
+    const index = method.selectedIndex;
+    rows.forEach((row, i) => row.classList.toggle('chosen', i === index));
+    const cells = rows[index].cells;
+    result.className = 'lab-readout';
+    result.replaceChildren();
+    for (const column of [1, 2]) {
+      const score = cells[column].textContent;
+      const [hits, total] = score.split('/').map(Number);
+      const line = document.createElement('p');
+      line.textContent = `${column === 1 ? 'ANCHOR' : 'PM Toolkit'} · ${score} попаданий`;
+      const track = document.createElement('span');
+      track.className = 'lab-track';
+      track.style.setProperty('--hits', `${100 * hits / total}%`);
+      line.append(track);
+      result.append(line);
+    }
+    const note = document.createElement('p');
+    note.textContent = explanations[index];
+    result.append(note);
+  }
+  method.selectedIndex = 3;
+  method.addEventListener('change', render);
+  render();
+  document.getElementById('lab-picker').hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три графа одной проверки — ANCHOR Research Lab</title>
+<meta name="description" content="Разбор трёх графов: как требование, вызовы функций и запись доказательства помогают найти потерянное количество билетов.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f5f4ef;font:18px/1.6 Arial,sans-serif;--accent:#ff7655;--rule:#414141}
+header,main,footer{width:min(90%,1040px);margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:24px 0;font-size:15px}header{border-bottom:1px solid var(--rule)}footer{border-top:1px solid var(--rule)}a{color:inherit;text-underline-offset:5px}a:hover,summary:hover{color:var(--accent)}header a{text-decoration:none}header b{font-size:21px;letter-spacing:-1px}header svg{vertical-align:middle;margin-right:9px}
+article{padding:clamp(40px,7vw,92px) 0}h1,h2{font-weight:500;line-height:1.03;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(44px,7vw,92px);margin:22px 0 30px}h2{font-size:clamp(32px,4vw,50px);margin:64px 0 20px}p{max-width:66ch;color:#d0ceca}strong,code{color:#fff}code{font-size:.9em;overflow-wrap:anywhere}.lead{font-size:clamp(21px,2.3vw,28px);line-height:1.35;max-width:50ch}small,figcaption,output{font:14px/1.5 Consolas,monospace}small{color:var(--accent)}
+figure{margin:36px 0;padding:25px 0;border-block:1px solid var(--rule)}figcaption{color:#bfbdb8;margin-top:22px}.controls{display:flex;gap:8px;flex-wrap:wrap}button,select{color:inherit;background:#191919;border:1px solid #777;font:16px Arial;cursor:pointer;padding:12px 15px;max-width:100%}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#101010}button:hover{border-color:white}:focus-visible{outline:3px solid #8ad8ff;outline-offset:4px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;text-align:center;gap:15px;padding:32px 0}.flow div{padding:18px 6px;background:#1d1d1d;border-top:2px solid #777;overflow-wrap:anywhere}.flow div:nth-child(3){border-color:var(--accent)}.flow span{display:block;font:14px/1.5 Consolas,monospace;color:#c1beb9;margin-top:7px}.flow i{font:26px monospace;color:var(--accent)}output{display:block;color:#f5f4ef;font-size:16px;max-width:75ch}
+.score{display:grid;grid-template-columns:8em 1fr 4em;align-items:center;gap:18px;margin:28px 0}.score b{text-align:right}.score div{height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 4px),#101010 calc(20% - 4px) 20%),linear-gradient(90deg,var(--accent) var(--amount),#383838 var(--amount))}summary{cursor:pointer;color:var(--accent)}li{margin:9px 0}label{margin-right:12px}
+@media(max-width:700px){.flow{grid-template-columns:1fr;gap:8px}.flow div{padding:12px}.flow i{transform:rotate(90deg)}.score{grid-template-columns:6.5em 1fr 3em;font-size:15px;gap:9px}label{display:block;margin-bottom:10px}button{flex:auto}header a:first-child{font-size:0}}
+</style>
+<link rel="stylesheet" href="site.css">
+<a class="skip" href="#content">К содержанию</a>
+<header class="mast" id="top">
+<a class="logo" href="index.html"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#ff603a" d="M0 32 15 4h7L7 32zm13 0L28 4h8L21 32zm14 0 5-9 4 9z"/></svg>ANCHOR <span>Research Lab</span></a>
+<nav aria-label="Разделы сайта"><a href="methodology.html">Методология</a>
+<a href="architecture.html">Архитектура</a>
+<a href="lab.html" aria-current="page">Лаборатория</a>
+<a href="journal.html">Журнал</a>
+<a href="library.html">Библиотека</a>
+<a href="author.html">Автор</a></nav>
+</header>
+<main id="content"><article>
+<small><a href="lab.html">ЛАБОРАТОРИЯ</a> / 15 декабря 2026 · <a href="author.html">Андрей Радин</a></small>
+<h1>Три графа одной проверки</h1>
+<p class="lead">В корзину положили два билета. В журнале появилась строка «Товар добавлен». Можно ли по ней узнать, сколько билетов выбрал покупатель?</p>
+<p>Если потерять количество при записи события, журнал всё ещё будет выглядеть правдоподобно. Чтобы найти место потери, я начинаю с трёх вопросов. Что обязана сохранить программа? Какие функции передают данные? Где можно увидеть результат?</p>
+<h2>Один случай с трёх сторон</h2>
+<p>В тесте записи события есть и название события, и количество, и место, где формируется запись. Переключайте схемы, чтобы проследить путь числа 2. Каждая схема показывает только часть картины: по одной можно не заметить того, что видно на другой. Поэтому важнее привязка к доказательству, чем красота картинки.</p>
+<figure>
+<div class="controls" role="group" aria-label="Выберите граф"><button aria-pressed="true">Требования</button><button aria-pressed="false">Вызовы</button><button aria-pressed="false">Доказательства</button></div>
+<div aria-live="polite" aria-atomic="true"><div class="flow"><div>Событие<span>Добавили 2 билета</span></div><i aria-hidden="true">→</i><div>Требование<span>Сохранить количество</span></div><i aria-hidden="true">→</i><div>Проверка<span>Сверить с журналом</span></div></div>
+<output id="reading">Требование требует сохранить данные события. Для корзины мы решили проверить количество билетов.</output></div>
+<figcaption>01 / Упрощённая схема проверки. Стрелки показывают ход проверки. На вкладке вызовов показан порядок действий при записи события.</figcaption>
+</figure>
+<p>Тест записывает событие, затем читает журнал и сверяет содержимое единственной записи. Если вместо двух билетов там окажется один, сравнение не пройдёт. А если покупатель нажал кнопку дважды? Этот тест ничего об этом не говорит. Для повторной покупки нужен отдельный сценарий.</p>
+<h2>Как найти этот тест по критерию?</h2>
+<p>Я поискал тест по номеру критерия. Совпадений не оказалось: в самом тесте автор использовал условный номер вместо настоящего. Зато в заголовке модуля рядом с критерием была указана функция, которая записывает событие, и по её имени уже можно найти файл.</p>
+<p>Чтобы проверить, как часто помогает такой переход, я взял два исторических снимка проектов. В каждом выбрал по пять критериев. До запуска для каждого критерия записал один конкретный тест. Засчитывал попадание, если поиск предлагал открыть файл с этим тестом.</p>
+<figure id="pilot">
+<label for="mode">Искать по</label><select id="mode"><option>идентификатору критерия</option><option>кодам ошибок модуля</option><option>кодам ошибок функций</option><option>идентификатору и именам функций</option><option selected>связям с вызывающими функциями</option></select>
+<div aria-live="polite"><div class="score"><span>ANCHOR</span><div aria-hidden="true" style="--amount:100%"></div><b>5 из 5</b><span>Проект Б</span><div aria-hidden="true" style="--amount:100%"></div><b>5 из 5</b></div>
+<output id="result">10 попаданий за 10 запросов. Всего 11 подсказок. В одном ответе было два файла.</output></div>
+<figcaption>02 / Один сегмент соответствует одному запросу. Один и тот же файл может подходить для нескольких запросов.</figcaption>
+</figure>
+<p>Во втором проекте идентификаторы уже были в тестах. Четыре запроса привели к одному файлу. В ANCHOR поиск по идентификатору пропустил все пять файлов. Здесь помогли имена функций.</p>
+<p>Сначала я проверил поиск с учётом вызовов. Затем решил выяснить, достаточно ли взять имена прямо из заголовка. <strong>Оба способа нашли все семь контрольных файлов.</strong> Простой поиск дал 12 подсказок, поиск с вызовами — 11. По одной дополнительной ссылке рано судить о том, какой способ выгоднее для разработчика.</p>
+<details><summary>Как устроен опыт и что означают числа</summary>
+<p>Использованы два исторических снимка проектов. Учитывались только файлы тестов. В каждом запросе конкретный файл учитывался один раз. Всего было десять запросов к семи различным файлам.</p>
+<ul><li>Поиск по номеру критерия ищет буквальное совпадение.</li><li>Два режима с кодами ошибок учитывают также связанные номера. Первый берёт коды из всего модуля, второй ограничивает поиск функциями, указанными в описании критерия.</li><li>Простой поиск имён использует сам критерий и имена из описания.</li><li>Режим с вызовами дополняет поиск по кодам функций именами тех функций в том же файле, которые вызывают их напрямую.</li></ul>
+<p>Сценарии выбраны вручную. Список всех полезных файлов для каждого запроса неизвестен. По этой причине дополнительные подсказки могут оказаться полезными. Расход токенов, скорость исправления и успешность приёмки в этом опыте не измерялись.</p></details>
+<h2>Что взять в работу</h2>
+<p>Если у агента есть место только для нескольких фрагментов, я сначала сохраняю текст требования, критерий и ссылки на ответственные модули. К каждому предложенному тесту добавляю основание выбора. Для корзины это может быть функция, которая записывает событие. Прочитав тест, уже можно решить, достаточно ли проверки количества или пора воспроизвести повторный клик.</p>
+<p><a href="architecture.html#impact">Как ограничение поиска скрыло нужный тест →</a></p>
+</article></main>
+<footer class="base"><span>ANCHOR Research Lab</span><a href="https://github.com/andrey-radin">Профиль автора на GitHub ↗</a><a href="#top">Наверх ↑</a></footer>
+
+<script>
+const graphs = [
+  [['Событие','Добавили 2 билета'],['Требование','Сохранить количество'],['Проверка','Сверить с журналом'],'Требование требует сохранить данные события. Для корзины мы решили проверить количество билетов.'],
+  [['Запись события','Получить количество 2'],['Сборка записи','Собрать данные'],['Журнал','Добавить запись'],'Сначала формируется запись, затем она попадает в журнал. Если число пропало, проверим данные на границе этих двух действий.'],
+  [['Журнал','Одна запись'],['Наблюдение','В записи указано 2'],['Проверка','Ожидали 2, получили 2'],'Проверка читает журнал заново и сравнивает и название события, и количество. Здесь показан ожидаемый успешный результат.']
+];
+const buttons = document.querySelectorAll('.controls button');
+buttons.forEach((button, index) => button.onclick = () => {
+  buttons.forEach(other => other.setAttribute('aria-pressed',String(other === button)));
+  document.querySelectorAll('.flow div').forEach((node,i) => {
+    node.firstChild.textContent = graphs[index][i][0];
+    node.querySelector('span').textContent = graphs[index][i][1];
+  });
+  document.querySelector('#reading').textContent = graphs[index][3];
+});
+const mode = document.querySelector('#mode');
+mode.onchange = () => {
+  const i = mode.selectedIndex;
+  document.querySelector('.score div').style.setProperty('--amount', i < 3 ? '0%' : '100%');
+  document.querySelector('.score b').textContent = i < 3 ? '0 из 5' : '5 из 5';
+  document.querySelector('#result').textContent = i < 3 ? '5 попаданий за 10 запросов. Всего 5 подсказок. Все они относятся ко второму проекту.' : i === 3 ? '10 попаданий за 10 запросов. Всего 12 подсказок. В двух ответах было по два файла.' : '10 попаданий за 10 запросов. Всего 11 подсказок. В одном ответе было два файла.';
+};
+mode.onchange();
+</script>
+</html>
