@@ -1,30 +1,34 @@
 <!doctype html>
 <html lang="ru">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Три графа одной проверки — ANCHOR Research Lab</title>
 <meta name="description" content="Разбор трёх графов: как требование, вызовы функций и запись доказательства помогают найти потерянное количество билетов.">
+<link rel="stylesheet" href="site.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101010;color:#f5f4ef;font:18px/1.6 Arial,sans-serif;--accent:#ff7655;--rule:#414141}
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f5f4ef;font:18px/1.6 Arial,sans-serif;--accent:var(--hot);--rule:var(--line)}
 header,main,footer{width:min(90%,1040px);margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:24px 0;font-size:15px}header{border-bottom:1px solid var(--rule)}footer{border-top:1px solid var(--rule)}a{color:inherit;text-underline-offset:5px}a:hover,summary:hover{color:var(--accent)}header a{text-decoration:none}header b{font-size:21px;letter-spacing:-1px}header svg{vertical-align:middle;margin-right:9px}
-article{padding:clamp(40px,7vw,92px) 0}h1,h2{font-weight:500;line-height:1.03;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(44px,7vw,92px);margin:22px 0 30px}h2{font-size:clamp(32px,4vw,50px);margin:64px 0 20px}p{max-width:66ch;color:#d0ceca}strong,code{color:#fff}code{font-size:.9em;overflow-wrap:anywhere}.lead{font-size:clamp(21px,2.3vw,28px);line-height:1.35;max-width:50ch}small,figcaption,output{font:14px/1.5 Consolas,monospace}small{color:var(--accent)}
-figure{margin:36px 0;padding:25px 0;border-block:1px solid var(--rule)}figcaption{color:#bfbdb8;margin-top:22px}.controls{display:flex;gap:8px;flex-wrap:wrap}button,select{color:inherit;background:#191919;border:1px solid #777;font:16px Arial;cursor:pointer;padding:12px 15px;max-width:100%}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#101010}button:hover{border-color:white}:focus-visible{outline:3px solid #8ad8ff;outline-offset:4px}
+article{padding:0}h1,h2{font-weight:500;line-height:1.03;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(44px,7vw,92px);margin:22px 0 30px}h2{font-size:clamp(32px,4vw,50px);margin:64px 0 20px}p{max-width:66ch;color:#d0ceca}strong,code{color:#fff}code{font-size:.9em;overflow-wrap:anywhere}.lead{font-size:clamp(21px,2.3vw,28px);line-height:1.35;max-width:50ch}small,figcaption,output{font:14px/1.5 Consolas,monospace}small{color:var(--accent)}
+figure{margin:36px 0;padding:25px 0;border-block:1px solid var(--rule)}figcaption{color:#bfbdb8;margin-top:22px}.controls{display:flex;gap:8px;flex-wrap:wrap}button,select{color:inherit;background:#191919;border:1px solid #777;font:16px Arial;cursor:pointer;padding:12px 15px;max-width:100%}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#101010}button:hover{border-color:white}:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;text-align:center;gap:15px;padding:32px 0}.flow div{padding:18px 6px;background:#1d1d1d;border-top:2px solid #777;overflow-wrap:anywhere}.flow div:nth-child(3){border-color:var(--accent)}.flow span{display:block;font:14px/1.5 Consolas,monospace;color:#c1beb9;margin-top:7px}.flow i{font:26px monospace;color:var(--accent)}output{display:block;color:#f5f4ef;font-size:16px;max-width:75ch}
 .score{display:grid;grid-template-columns:8em 1fr 4em;align-items:center;gap:18px;margin:28px 0}.score b{text-align:right}.score div{height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 4px),#101010 calc(20% - 4px) 20%),linear-gradient(90deg,var(--accent) var(--amount),#383838 var(--amount))}summary{cursor:pointer;color:var(--accent)}li{margin:9px 0}label{margin-right:12px}
 @media(max-width:700px){.flow{grid-template-columns:1fr;gap:8px}.flow div{padding:12px}.flow i{transform:rotate(90deg)}.score{grid-template-columns:6.5em 1fr 3em;font-size:15px;gap:9px}label{display:block;margin-bottom:10px}button{flex:auto}header a:first-child{font-size:0}}
 </style>
-<link rel="stylesheet" href="site.css">
+</head>
+<body>
 <a class="skip" href="#content">К содержанию</a>
 <header class="mast" id="top">
 <a class="logo" href="index.html"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#ff603a" d="M0 32 15 4h7L7 32zm13 0L28 4h8L21 32zm14 0 5-9 4 9z"/></svg>ANCHOR <span>Research Lab</span></a>
 <nav aria-label="Разделы сайта"><a href="methodology.html">Методология</a>
 <a href="architecture.html">Архитектура</a>
-<a href="lab.html" aria-current="page">Лаборатория</a>
+<a href="lab.html">Лаборатория</a>
 <a href="journal.html">Журнал</a>
 <a href="library.html">Библиотека</a>
 <a href="author.html">Автор</a></nav>
 </header>
-<main id="content"><article>
+<main id="content" class="page"><article>
 <small><a href="lab.html">ЛАБОРАТОРИЯ</a> / 15 декабря 2026 · <a href="author.html">Андрей Радин</a></small>
 <h1>Три графа одной проверки</h1>
 <p class="lead">В корзину положили два билета. В журнале появилась строка «Товар добавлен». Можно ли по ней узнать, сколько билетов выбрал покупатель?</p>
@@ -83,4 +87,5 @@ mode.onchange = () => {
 };
 mode.onchange();
 </script>
+</body>
 </html>

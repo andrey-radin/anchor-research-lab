@@ -1,7 +1,10 @@
 * { box-sizing:border-box }
-html { --hot:#ff704d; --line:#393939; --atlas-bg:#101010; --atlas-text:#f5f4ef; --atlas-muted:#d0ceca; --atlas-edge:#888; --atlas-active:#ff704d; --atlas-focus:#8ad8ff; --atlas-result:#87e4b8; --atlas-gap:8px; background:var(--atlas-bg); color:var(--atlas-text); font:18px/1.58 Arial,sans-serif; color-scheme:dark }
+html { --hot:#ff603a; --line:#393939; --atlas-bg:#101010; --atlas-text:#f5f4ef; --atlas-muted:#d0ceca; --atlas-edge:#888; --atlas-active:#ff704d; --atlas-focus:#8ad8ff; --focus:#8ad8ff; --atlas-result:#87e4b8; --atlas-gap:8px; background:var(--atlas-bg); color:var(--atlas-text); font:18px/1.58 Arial,sans-serif; color-scheme:dark }
 body { margin:0 }
-:focus-visible { outline:3px solid #8ad8ff; outline-offset:4px }
+:focus-visible { outline:3px solid var(--focus); outline-offset:4px }
+.mast nav a { min-height:44px; display:inline-flex; align-items:center }
+.node { min-height:44px; min-width:44px; display:flex; align-items:center; justify-content:center }
+button { min-height:44px }
 .skip { position:absolute; top:-8rem; left:5%; background:white; color:black; padding:10px; z-index:10 }
 .skip:focus { top:6px }
 .mast,.base { width:min(89%,1400px); margin:auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:20px 0; font:15px/1.45 Arial,sans-serif }
